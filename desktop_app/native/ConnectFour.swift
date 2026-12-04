@@ -721,7 +721,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         view.board.setAccessibilityValue("\(position.moves.count) pieces. \(view.status.stringValue)")
     }
     func windowWillClose(_ notification:Notification) { inference.stop(); NSApp.terminate(nil) }
-    func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication) -> Bool { true }
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        // AppKit can close its last ordinary window while the desktop panel is still visible.
+        return false
+    }
     func applicationWillTerminate(_ notification:Notification) { view?.board.cancelAnimation(); inference?.stop() }
     func applicationShouldHandleReopen(_ sender:NSApplication,hasVisibleWindows flag:Bool) -> Bool { setExpanded(true); return true }
 }

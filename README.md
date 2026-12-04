@@ -4,9 +4,9 @@ Play Connect Four in a floating board on your Mac. The miniature board shows the
 
 ## Install on a Mac
 
-The v2.7 standalone build is for Apple silicon (M-series) Macs running macOS 14 or later.
+The v2.7.1 standalone build is for Apple silicon (M-series) Macs running macOS 14 or later. This update fixes an unexpected quit when choosing **AI goes first** or changing the search depth.
 
-1. Open the [latest release](https://github.com/YamaHHHH/connect-four-island/releases/latest) and download **ConnectFour-2.7-macOS-arm64.zip**.
+1. Open the [latest release](https://github.com/YamaHHHH/connect-four-island/releases/latest) and download **ConnectFour-2.7.1-macOS-arm64.zip**.
 2. If you're updating, finish your game and quit the old app. Unzip the download, move **Connect Four.app** to **Applications**, and open it. On first launch, look for the miniature board on the desktop below the menu bar.
 3. Click the board to expand it, then click a column to drop a piece. Four in a row horizontally, vertically or diagonally wins.
 
