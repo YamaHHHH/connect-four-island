@@ -1,22 +1,36 @@
 # Connect Four Island
 
-Play Connect Four in a floating board on your Mac. The miniature board shows the current match even when folded. Click it to play against a trained CNN, linear model or logistic model. The app calculates every move on your Mac and works offline.
+Play Connect Four against an AI on your Mac desktop. Click the miniature board to play and fold it to keep your current match in view. The game runs offline and comes with Python and all three opponents.
 
 ## Install on a Mac
 
-The v2.7.1 standalone build is for Apple silicon (M-series) Macs running macOS 14 or later. This update fixes an unexpected quit when choosing **AI goes first** or changing the search depth.
+**Requires an Apple silicon (M-series) Mac running macOS 14 or later.** To check, open the Apple menu and choose **About This Mac**.
 
-1. Open the [latest release](https://github.com/YamaHHHH/connect-four-island/releases/latest) and download **ConnectFour-2.7.1-macOS-arm64.zip**.
-2. If you're updating, finish your game and quit the old app. Unzip the download, move **Connect Four.app** to **Applications**, and open it. On first launch, look for the miniature board on the desktop below the menu bar.
-3. Click the board to expand it, then click a column to drop a piece. Four in a row horizontally, vertically or diagonally wins.
+1. [Download Connect Four Island v2.7.1 for Mac](https://github.com/YamaHHHH/connect-four-island/releases/download/v2.7.1/ConnectFour-2.7.1-macOS-arm64.zip). On the [GitHub release page](https://github.com/YamaHHHH/connect-four-island/releases/latest), the same file is listed under **Assets** as `ConnectFour-2.7.1-macOS-arm64.zip`.
+2. In Finder, open **Downloads** and double-click the ZIP. If your browser already unpacked it, look for **Connect Four.app**.
+3. Drag **Connect Four.app** into **Applications**, then double-click it there.
+4. Reveal your desktop. On first launch, the miniature board appears near the top center, just below the menu bar. Click the board to expand it, then click a column to drop your first piece.
 
-The downloadable app includes Python and all three opponents. It uses an ad-hoc signature and has not been notarized by Apple. If your Mac shows a warning the first time you open it, see [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).
+### If macOS says “Connect Four” was not opened
 
-To verify the download, save the ZIP and `SHA256.txt` from the same release into one folder. Open Terminal in that folder and run `shasum -a 256 -c SHA256.txt`. The expected result ends in `OK`.
+Version 2.7.1 uses an ad-hoc signature and has not been notarized by Apple. If macOS says it cannot verify the app and you trust your download from this project:
+
+1. Click **Done** in the alert.
+2. Open **System Settings**, select **Privacy & Security**, and scroll down to **Security**. Look below **Allow applications from** for the message that **Connect Four** was blocked.
+3. Click **Open Anyway** next to that message and confirm when prompted. This option appears after you try to open the app. [Apple’s first-launch instructions](https://support.apple.com/en-us/102445)
+
+To verify a download, save the ZIP and `SHA256.txt` from the same release in one folder. Open Terminal in that folder and run `shasum -a 256 -c SHA256.txt`. The expected result ends in `OK`.
+
+### Update or reinstall
+
+Finish your match first. Quitting clears the current game. Right-click the folded board and choose **Quit Connect Four**. To update, follow the installation steps above and choose **Replace** when Finder asks. To remove the app before reinstalling, move **Connect Four.app** from **Applications** to the Trash first.
+
+Version 2.7.1 fixes an unexpected quit when selecting **AI goes first** or applying a new search depth.
 
 ## Play
 
 - The folded and expanded board both stay on the desktop behind browser and other app windows. Reveal the desktop to play or drag the board.
+- Connect four of your pieces horizontally, vertically or diagonally to win.
 - Drag the miniature board, or drag the title of the expanded board, to move the island. It remembers its position.
 - Click the sliders to choose an opponent, change who goes first or set the search depth. CNN is the default, at depth 2. Depth counts individual moves by both players.
 - Enter a target depth from 1 to 42 and click **Apply**. The AI searches progressively deeper for up to 30 seconds, then plays the best move from its last completed depth. Click **Play best move now** to finish early.
