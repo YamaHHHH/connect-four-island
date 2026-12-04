@@ -1,0 +1,8 @@
+/.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+/Connect Four.app/
+/desktop_app/.build/
+/desktop_app/.build-tools/
+/desktop_app/releases/
