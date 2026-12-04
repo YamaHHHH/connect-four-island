@@ -532,9 +532,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         window = IslandPanel(contentRect: NSRect(origin:.zero, size:IslandCapsule.previewSize),
                              styleMask: [.borderless, .nonactivatingPanel], backing:.buffered, defer:false)
         window.title = "Connect Four Island"
-        window.level = .floating
+        // Keep the board clickable above desktop icons and below ordinary app windows.
+        window.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
         window.hidesOnDeactivate = false
-        window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
+        window.collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenNone, .ignoresCycle]
         window.isOpaque = false
         window.backgroundColor = .clear
         window.hasShadow = true
@@ -635,7 +636,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
             if !hasStartedGame { hasStartedGame = true; request() }
         } else {
             window.resignKey()
-            window.orderFrontRegardless()
+            if !window.isVisible { window.orderFront(nil) }
         }
     }
     var ready: Bool { !busy && !animating && error.isEmpty && !position.terminal && position.turn == human }

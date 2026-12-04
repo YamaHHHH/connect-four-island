@@ -46,7 +46,9 @@ CONNECT_FOUR_TEST_WORKER="$APP_DIR/Contents/Resources/runtime/ConnectFourAI/Conn
 # Local ad-hoc signature only; Developer ID signing/notarization is separate.
 codesign --force --sign - "$APP_DIR"
 codesign --verify --deep --strict "$APP_DIR"
-ditto -c -k --norsrc --noextattr --noqtn --noacl --keepParent "$APP_DIR" "$RELEASE_DIR/ConnectFour-2.6-macOS-arm64.zip"
-(cd "$RELEASE_DIR" && shasum -a 256 ConnectFour-2.6-macOS-arm64.zip > SHA256.txt)
-printf '%s\n' "Created $RELEASE_DIR/ConnectFour-2.6-macOS-arm64.zip" \
+version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_DIR/Contents/Info.plist")
+archive="ConnectFour-${version}-macOS-arm64.zip"
+ditto -c -k --norsrc --noextattr --noqtn --noacl --keepParent "$APP_DIR" "$RELEASE_DIR/$archive"
+(cd "$RELEASE_DIR" && shasum -a 256 "$archive" > SHA256.txt)
+printf '%s\n' "Created $RELEASE_DIR/$archive" \
     'Local test build. Not Developer ID signed or notarized.'

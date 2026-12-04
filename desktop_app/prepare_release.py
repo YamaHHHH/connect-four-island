@@ -8,8 +8,7 @@ from pathlib import Path
 app = Path(sys.argv[1])
 plist = app / "Contents/Info.plist"
 metadata = plistlib.loads(plist.read_bytes())
-metadata.update(CFBundleShortVersionString="2.6", CFBundleVersion="8",
-                LSMinimumSystemVersion="14.0", LSArchitecturePriority=["arm64"])
+metadata.update(LSMinimumSystemVersion="14.0", LSArchitecturePriority=["arm64"])
 plist.write_bytes(plistlib.dumps(metadata))
 notices = app / "Contents/Resources/ThirdPartyNotices"
 notices.mkdir(parents=True, exist_ok=True)
